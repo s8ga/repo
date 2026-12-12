@@ -1,40 +1,4 @@
 Package: derp-guard
-Version: 1.104.5~8
-Architecture: arm64
-Maintainer: s8ga <s8ga@users.noreply.github.com>
-Installed-Size: 23491
-Filename: ./derp-guard_1.104.5.8_arm64.deb
-Size: 9271226
-MD5sum: 896dc4520dc6495684ca2657b636a5c6
-SHA1: 7b3abb792073a6501f2806dba95578f9090a254a
-SHA256: d89b1f3cc9d7564f32b1b14140c65b0ba882c1c5f7f79a14b3ff01c76ccbfc5b
-Section: net
-Priority: optional
-Homepage: https://github.com/s8ga/derp-guard
-Description: Unmodified upstream Tailscale DERP server (derper) bundled with a cross-tailnet
- OAuth admission controller (derp-guard). derp-guard runs as the parent process,
- supervises derper, and only admits devices that are authorized (and not shared
- in externally) in the configured tailnets.
-
-Package: derp-guard
-Version: 1.104.5~8
-Architecture: amd64
-Maintainer: s8ga <s8ga@users.noreply.github.com>
-Installed-Size: 25275
-Filename: ./derp-guard_1.104.5.8_amd64.deb
-Size: 10249914
-MD5sum: 3d21040d54b300248ce631baf933d2cb
-SHA1: 262466f1d5e654f88e6e9adde02a82754540ac08
-SHA256: 1a9558c4254858c7ed734513c1e4f8a9c1c482d2d30c1ca66690459e7fd9e18a
-Section: net
-Priority: optional
-Homepage: https://github.com/s8ga/derp-guard
-Description: Unmodified upstream Tailscale DERP server (derper) bundled with a cross-tailnet
- OAuth admission controller (derp-guard). derp-guard runs as the parent process,
- supervises derper, and only admits devices that are authorized (and not shared
- in externally) in the configured tailnets.
-
-Package: derp-guard
 Version: 1.104.5~9
 Architecture: arm64
 Maintainer: s8ga <s8ga@users.noreply.github.com>
@@ -98,6 +62,42 @@ Size: 9322852
 MD5sum: 0ce176ec4e396fb0f5a1877ff6c54b12
 SHA1: 4be1bd1ed2e0dbeb47d65e7a7ec8210f8b3df849
 SHA256: 1c8673f2b9160251327b74216274ab12349c14c7d5fa81b5b22b5d99d7418190
+Section: net
+Priority: optional
+Homepage: https://github.com/s8ga/derp-guard
+Description: Unmodified upstream Tailscale DERP server (derper) bundled with a cross-tailnet
+ OAuth admission controller (derp-guard). derp-guard runs as the parent process,
+ supervises derper, and only admits devices that are authorized (and not shared
+ in externally) in the configured tailnets.
+
+Package: derp-guard
+Version: 1.106.5~11
+Architecture: arm64
+Maintainer: s8ga <s8ga@users.noreply.github.com>
+Installed-Size: 23683
+Filename: ./derp-guard_1.106.5.11_arm64.deb
+Size: 9322848
+MD5sum: 5ac797faf8f3f85207bf7a4ba423ab1d
+SHA1: c949022ef142febe4fa2db25e44d12caf99e7b94
+SHA256: f4f6f85a92cc80d2217c0caf1bdf28807221d4cb4b6ca9142b19c9f8d0c9ab10
+Section: net
+Priority: optional
+Homepage: https://github.com/s8ga/derp-guard
+Description: Unmodified upstream Tailscale DERP server (derper) bundled with a cross-tailnet
+ OAuth admission controller (derp-guard). derp-guard runs as the parent process,
+ supervises derper, and only admits devices that are authorized (and not shared
+ in externally) in the configured tailnets.
+
+Package: derp-guard
+Version: 1.106.5~11
+Architecture: amd64
+Maintainer: s8ga <s8ga@users.noreply.github.com>
+Installed-Size: 25411
+Filename: ./derp-guard_1.106.5.11_amd64.deb
+Size: 10303840
+MD5sum: ac5a8d7be0fcbea0a15ec34452315e3a
+SHA1: 0137e0e8f67eac29180b5ffef32a1982dda927a7
+SHA256: 2b08a70566de523afbdde4520cffa409b03921a029f9d48f279c0101a1374bde
 Section: net
 Priority: optional
 Homepage: https://github.com/s8ga/derp-guard

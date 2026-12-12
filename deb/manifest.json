@@ -1,10 +1,10 @@
 {
   "assets": {
-    "730082288": "derp-guard_1.104.5.8_amd64.deb",
-    "730082283": "derp-guard_1.104.5.8_arm64.deb",
     "730300376": "derp-guard_1.104.5.9_amd64.deb",
     "730300379": "derp-guard_1.104.5.9_arm64.deb",
     "870733671": "derp-guard_1.106.5.10_amd64.deb",
-    "870733672": "derp-guard_1.106.5.10_arm64.deb"
+    "870733672": "derp-guard_1.106.5.10_arm64.deb",
+    "870746782": "derp-guard_1.106.5.11_amd64.deb",
+    "870746769": "derp-guard_1.106.5.11_arm64.deb"
   }
 }
