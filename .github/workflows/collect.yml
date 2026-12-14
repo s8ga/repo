@@ -34,4 +34,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           WATCHED: |
             s8ga/derp-guard
+            s8ga/mumble-server-rpm
         run: bash scripts/collect.sh pool
