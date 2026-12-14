@@ -1,22 +1,22 @@
 Architectures: amd64 arm64
 Codename: stable
-Date: Sun, 13 Dec 2026 17:29:57 +0000
+Date: Mon, 14 Dec 2026 18:03:04 +0000
 Label: s8ga-repo
 Origin: s8ga-repo
 Suite: stable
 MD5Sum:
  63ddd87ce59627651d2239df6af635c4             4355 Packages
- df7fd26ae10f5fd9ebb9fdd27c7e42a4             1090 Packages.gz
- 41fc7a177bd95b41126cfcd4b4076e70              131 Release
+ 358c0ed428fbf9544ffca6bce4ae42f6             1090 Packages.gz
+ a9cae83d7c8c5aa014a02e6d430013ce              131 Release
 SHA1:
  febbf9130b692ba2212767583b4958735db9d127             4355 Packages
- f3e922006270ca0bc41f40fd5e6a5019e3c66785             1090 Packages.gz
- 1ed56be599f2d870c301f5122c452ca5ed500265              131 Release
+ 08f23e00974cf565ebda9c79315fbb7739aa11e5             1090 Packages.gz
+ 96048fb0d2b34dc7813c959188bf9faaa02c66d0              131 Release
 SHA256:
  4c1a1fb1c8a346ea089cbfb3c99ec8e96d4f5b802e188b76dbbd409e95c7212e             4355 Packages
- 235eedd3e16d09fc1d0ed6eb176ba82ab32a8e71777b16ccc1c89fda331ba0b1             1090 Packages.gz
- d707cb4e0b8c25b9f7d32dd2a650d5a4a46d1c0436dd209e1b98ea16139c56a0              131 Release
+ 02917b69f95c1ee339c0c22af6a77d5770637ba27d6836e2d978cc61192cff71             1090 Packages.gz
+ 2eca0537c869524d74e43b0190f9240463e9e9d0774b7948a58a9bb5cf883b1a              131 Release
 SHA512:
  ba84eb6fc841c39dbf84b5f42445e1d168444bd1220ed9d6f75d9a0b41bae15cebe762055b3148d99b8e7429febc9539e132a85e3b5ea21974add0990435764f             4355 Packages
- e801746d3e20a22f4e0a6dc09ede775b2b6ff7fc2452e4e7fd59c11c3948789a89f1793a6dd639cb2da85590f10f6dd664bc0447c1118fab92d38dcbf84c67ce             1090 Packages.gz
- 4bb66ee3891f2427ef24cd96b91eb4306ab509175789868fcb0f65661b3828e12f7fbec4c450e07b8201d3cb1c7b74ca00253b3cfec588f4d57aee6a7a959163              131 Release
+ 7afaee7e59aeeb19683ebf8cf6777da3977d253c37aa4177a9f82191c8b46f296bdb6977aac737cbd2a001d7bba9e80c9fb89d34845578e5daa292a2ae2ef79d             1090 Packages.gz
+ 217d92307f3c64b4d6e516d3c02fc37a49b2b5e65380edeedf5026bdaf25e82da67bbfe0fa4e0565b548a396e2a264f73ce96875d13b6b01ddbc3fd739d19f28              131 Release
