@@ -27,10 +27,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-go@v5
-        with:
-          go-version: 'stable'
-
       - name: Resolve version
         id: version
         run: |
@@ -58,12 +54,21 @@ jobs:
 
       - name: Install nfpm
         if: steps.check.outputs.skip != '1'
-        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
+        uses: ./.github/actions/setup-nfpm
+
+      - name: Restore ccache
+        if: steps.check.outputs.skip != '1'
+        uses: actions/cache@v4
+        with:
+          path: .ccache
+          key: ccache-${{ env.MUMBLE_TAG }}-${{ github.sha }}
+          restore-keys: ccache-${{ env.MUMBLE_TAG }}-
 
       - name: Build mumble-server in AlmaLinux 10 container
         if: steps.check.outputs.skip != '1'
         run: |
-          docker run --rm -e MUMBLE_TAG -v "$PWD:/work" -w /work almalinux:10 \
+          docker run --rm -e MUMBLE_TAG -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+            -v "$PWD:/work" -w /work almalinux:10 \
             bash packages/mumble-server/build.sh
 
       - name: Package RPM
@@ -92,7 +97,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install repo tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq dpkg-dev apt-utils createrepo-c
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends dpkg-dev apt-utils createrepo-c
 
       - name: Checkout gh-pages pool
         env:

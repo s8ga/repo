@@ -1,0 +1,13 @@
+name: Setup nfpm
+description: Install the latest prebuilt nfpm release binary (much faster than `go install`).
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release download --repo goreleaser/nfpm --pattern 'nfpm_*_Linux_x86_64.tar.gz' --dir "${RUNNER_TEMP}/nfpm"
+        sudo tar -xzf "${RUNNER_TEMP}"/nfpm/*.tar.gz -C /usr/local/bin nfpm
+        nfpm --version

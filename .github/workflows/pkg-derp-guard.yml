@@ -76,7 +76,19 @@ jobs:
 
       - name: Install nfpm
         if: steps.check.outputs.skip != '1'
-        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
+        uses: ./.github/actions/setup-nfpm
+
+      - name: Restore Go build cache
+        if: steps.check.outputs.skip != '1'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: go-${{ env.TS_TAG }}-${{ github.run_id }}
+          restore-keys: |
+            go-${{ env.TS_TAG }}-
+            go-
 
       - name: Build derper and derp-guard
         if: steps.check.outputs.skip != '1'
@@ -118,7 +130,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install repo tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq dpkg-dev apt-utils createrepo-c
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends dpkg-dev apt-utils createrepo-c
 
       - name: Checkout gh-pages pool
         env:
