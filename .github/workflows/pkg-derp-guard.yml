@@ -8,6 +8,8 @@ on:
     paths:
       - 'packages/derp-guard/**'
       - '.github/workflows/pkg-derp-guard.yml'
+  repository_dispatch:
+    types: [upstream_release] # sent by deploy/gcp-watcher with client_payload.tailscale_tag
   workflow_dispatch:
     inputs:
       tailscale_tag:
@@ -45,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TS_TAG="${{ inputs.tailscale_tag }}"
+          TS_TAG="${{ github.event.client_payload.tailscale_tag }}${{ inputs.tailscale_tag }}"
           if [ -z "$TS_TAG" ]; then
             TS_TAG="$(gh api repos/tailscale/tailscale/releases/latest --jq .tag_name)"
           fi

@@ -32,8 +32,6 @@ jobs:
       - name: Collect release assets and rebuild indexes
         env:
           GH_TOKEN: ${{ github.token }}
-          WATCHED: |
-            s8ga/derp-guard
           MIRRORED_RPMS: |
             https://download.zeroc.com/ice/3.7/el10/x86_64/ libice3.7-c++
         run: python3 scripts/pool.py collect pool

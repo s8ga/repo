@@ -4,8 +4,8 @@ Package repository serving infrastructure (APT + DNF/YUM). This repository
 hosts nothing on `main` except the collector; the actual package pools live on
 the `gh-pages` branch and are served at <https://s8ga.github.io/repo/>:
 
-- `deb/` â€?flat APT pool (`dpkg-scanpackages --multiversion` + `apt-ftparchive`)
-- `rpm/` â€?DNF/YUM pool (`createrepo_c`)
+- `deb/` ï¿½?flat APT pool (`dpkg-scanpackages --multiversion` + `apt-ftparchive`)
+- `rpm/` ï¿½?DNF/YUM pool (`createrepo_c`)
 
 ## Automation
 
@@ -28,9 +28,10 @@ the `gh-pages` branch and are served at <https://s8ga.github.io/repo/>:
 
 - Custom build: create `packages/<name>/` (nfpm config, build script, service
   files) and a `pkg-<name>.yml` modeled on `pkg-mumble-server.yml`.
-- Standalone source repo with its own releases: add `owner/repo` to `WATCHED`
-  in `collect.yml`.
+- Standalone source repo with its own releases: add `owner/repo` to a `WATCHED`
+  env var in `collect.yml` (currently none; `derp-guard` and `mumble-server` build here).
 - Third-party runtime dependency not in the distro: add it to `MIRRORED_RPMS`.
+
 ## Client usage
 
 APT (Debian / Ubuntu):
