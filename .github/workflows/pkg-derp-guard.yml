@@ -1,0 +1,131 @@
+name: pkg-derp-guard
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # tracks the latest upstream Tailscale release and new derp-guard commits
+  push:
+    branches: [main]
+    paths:
+      - 'packages/derp-guard/**'
+      - '.github/workflows/pkg-derp-guard.yml'
+  workflow_dispatch:
+    inputs:
+      tailscale_tag:
+        description: 'Upstream Tailscale tag (e.g. v1.82.0); leave empty for latest stable'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      release_tag: ${{ steps.version.outputs.release_tag }}
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v4
+        with:
+          repository: s8ga/derp-guard
+          path: derp-guard-src
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache: false
+
+      - name: Resolve version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TS_TAG="${{ inputs.tailscale_tag }}"
+          if [ -z "$TS_TAG" ]; then
+            TS_TAG="$(gh api repos/tailscale/tailscale/releases/latest --jq .tag_name)"
+          fi
+          # Both counts only ever grow, so the version increases whenever the guard
+          # source or its packaging changes.
+          GUARD_COMMITS="$(git -C derp-guard-src rev-list --count HEAD)"
+          PACKAGING_COMMITS="$(git rev-list --count HEAD -- packages/derp-guard)"
+          DEB_VERSION="${TS_TAG#v}-$((GUARD_COMMITS + PACKAGING_COMMITS))"
+          {
+            echo "TS_TAG=${TS_TAG}"
+            echo "DEB_VERSION=${DEB_VERSION}"
+            echo "RELEASE_TAG=derp-guard-v${DEB_VERSION}"
+          } >> "$GITHUB_ENV"
+          echo "release_tag=derp-guard-v${DEB_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if release already exists
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install nfpm
+        if: steps.check.outputs.skip != '1'
+        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
+
+      - name: Build derper and derp-guard
+        if: steps.check.outputs.skip != '1'
+        env:
+          CGO_ENABLED: '0'
+          GOTOOLCHAIN: auto # upstream Tailscale may require a newer Go than the runner's
+          GUARD_SRC: ${{ github.workspace }}/derp-guard-src
+        run: bash packages/derp-guard/build.sh
+
+      - name: Package deb and rpm
+        if: steps.check.outputs.skip != '1'
+        run: |
+          mkdir -p dist
+          for arch in amd64 arm64; do
+            for format in deb rpm; do
+              NFPM_ARCH="${arch}" nfpm package -f packages/derp-guard/nfpm.yaml -p "${format}" -t dist/
+            done
+          done
+
+      - name: Create GitHub Release
+        if: steps.check.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${RELEASE_TAG}" dist/*.deb dist/*.rpm \
+            --title "derp-guard ${DEB_VERSION} (Tailscale ${TS_TAG})" \
+            --generate-notes
+
+  publish:
+    needs: build
+    if: needs.build.outputs.skip != '1'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-pool
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install repo tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq dpkg-dev apt-utils createrepo-c
+
+      - name: Checkout gh-pages pool
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth=1 -b gh-pages \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pool
+
+      - name: Publish release packages to pool
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ needs.build.outputs.release_tag }}" --pattern '*.deb' --pattern '*.rpm' --dir dist
+          python3 scripts/pool.py publish pool dist/*

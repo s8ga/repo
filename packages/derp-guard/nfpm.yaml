@@ -1,0 +1,42 @@
+# nfpm packaging config: produces derp-guard_<VERSION>_<NFPM_ARCH>.deb and
+# derp-guard-<VERSION>-<RELEASE>.<RPM_ARCH>.rpm. Env vars are injected by CI
+# (see .github/workflows/pkg-derp-guard.yml).
+name: derp-guard
+arch: ${NFPM_ARCH}
+platform: linux
+version: ${DEB_VERSION}
+section: net
+priority: optional
+maintainer: s8ga <s8ga@users.noreply.github.com>
+description: |
+  Unmodified upstream Tailscale DERP server (derper) bundled with a cross-tailnet
+  OAuth admission controller (derp-guard). derp-guard runs as the parent process,
+  supervises derper, and only admits devices that are authorized (and not shared
+  in externally) in the configured tailnets.
+homepage: https://github.com/s8ga/derp-guard
+license: MIT
+
+scripts:
+  postinstall: ./packages/derp-guard/postinstall.sh
+
+contents:
+  - src: ./build/${NFPM_ARCH}/derp-guard
+    dst: /usr/bin/derp-guard
+    file_info:
+      mode: 0755
+
+  - src: ./build/${NFPM_ARCH}/derper
+    dst: /usr/libexec/derper
+    file_info:
+      mode: 0755
+
+  - src: ./packages/derp-guard/config.example.toml
+    dst: /etc/derp-guard/config.toml
+    type: config|noreplace
+    file_info:
+      mode: 0640
+
+  - src: ./packages/derp-guard/derp-guard.service
+    dst: /usr/lib/systemd/system/derp-guard.service
+    file_info:
+      mode: 0644
