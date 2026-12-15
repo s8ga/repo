@@ -1,22 +1,22 @@
 Architectures: amd64 arm64
 Codename: stable
-Date: Mon, 14 Dec 2026 19:00:43 +0000
+Date: Tue, 15 Dec 2026 10:57:35 +0000
 Label: s8ga-repo
 Origin: s8ga-repo
 Suite: stable
 MD5Sum:
- 63ddd87ce59627651d2239df6af635c4             4355 Packages
- f5035e91cdf457d617ea03ce28c9c4aa             1090 Packages.gz
- c710d3d41033bcc6119e8893b30d3ddf              131 Release
+ 8a861fa80485acc620f727c6f97d54be             4359 Packages
+ 5e9d8dc63d2275e91f7ddcdc3e35a2d3             1072 Packages.gz
+ eab8b78e21a908c99e83ab168077aa40              131 Release
 SHA1:
- febbf9130b692ba2212767583b4958735db9d127             4355 Packages
- 5ad40f55e8e1f31a70d82294ed8096fe347b81dd             1090 Packages.gz
- 8b5108f7bf76b783033b493fcb0ecac97fc53b08              131 Release
+ 81d15e1ba62312bde1e6f13467059d96a9f30efe             4359 Packages
+ 929c8420ad69207fcc278a1b3e04444558c7f0b7             1072 Packages.gz
+ 697c27e8805a0f9ba28a4b29d955c521624b68b5              131 Release
 SHA256:
- 4c1a1fb1c8a346ea089cbfb3c99ec8e96d4f5b802e188b76dbbd409e95c7212e             4355 Packages
- fa182a6d7b0682f03a29cdef0feddb383f0e86988279d7fc40bfcc694ae3fee4             1090 Packages.gz
- 152bd2ea7283f3333ef550d52a604c3806cb0a2b609dfcb356c732080e40372b              131 Release
+ 15f6f5b6fdab28db050af3b94b994baf9c9b6422bcd612cfec61258f24625021             4359 Packages
+ 21109d39b9c09ff62a6ab8ef7cf4b73d86301eabd4c07c482d799620936e0977             1072 Packages.gz
+ 4ac69fb8d7ea7eb4ba87e3603956556483fc70340bf38e63bea1ebf6b54743e6              131 Release
 SHA512:
- ba84eb6fc841c39dbf84b5f42445e1d168444bd1220ed9d6f75d9a0b41bae15cebe762055b3148d99b8e7429febc9539e132a85e3b5ea21974add0990435764f             4355 Packages
- eef8a0e9a921948992dedc70f0fd9ec5cb0b4232c1a3f17ccc305b04bfed27de7dfdb790e9ded5993b165bd44e75960f0589be9be70bd637f816059588e0aac2             1090 Packages.gz
- c9c332e1eedd7f533cfbb4916b7bf40f35c22721830a3098ed7e849507147d3f05e5eedfaf970cd42b725be6af8d6d4809440b98ace0a6cdb8d4b4923b8c734b              131 Release
+ c1966aad07f73b89f3ec5adeb717ab0dfb60a14d7ae0fd9dfabecab7c4c7abd13d8a7c455e91bbe8157f571428e83c6017ca223405740b3f6ceb5b9381e35d5a             4359 Packages
+ a8650da3a77d10a8c122299a0b3ee18ef7fc31c1ef2687898a85b7711e007f759d3f7201b201acf48a87f19938fa12c83c9b557dcf50819c166827bc5d286c06             1072 Packages.gz
+ 591538fea8fd553a142a96448bb6f87d1457e9ac937b0e744d1b10dc5b29030bd603291c141512001561862998dd2fea98dda89074f4465a8526325bcb0f74e3              131 Release
