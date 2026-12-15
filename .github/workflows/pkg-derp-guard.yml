@@ -89,6 +89,8 @@ jobs:
         run: |
           mkdir -p dist
           for arch in amd64 arm64; do
+            # nfpm does not expand env vars in content paths, so stage the arch under a fixed path.
+            rm -rf build/stage && cp -r "build/${arch}" build/stage
             for format in deb rpm; do
               NFPM_ARCH="${arch}" nfpm package -f packages/derp-guard/nfpm.yaml -p "${format}" -t dist/
             done

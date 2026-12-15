@@ -20,12 +20,12 @@ scripts:
   postinstall: ./packages/derp-guard/postinstall.sh
 
 contents:
-  - src: ./build/${NFPM_ARCH}/derp-guard
+  - src: ./build/stage/derp-guard
     dst: /usr/bin/derp-guard
     file_info:
       mode: 0755
 
-  - src: ./build/${NFPM_ARCH}/derper
+  - src: ./build/stage/derper
     dst: /usr/libexec/derper
     file_info:
       mode: 0755
