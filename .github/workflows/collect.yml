@@ -5,9 +5,9 @@ on:
     - cron: '17 3 * * *' # daily; workflow_dispatch for on-demand runs
   workflow_dispatch:
 
-# Single writer to the gh-pages pool: serialize with ourselves only.
+# Single writer to the gh-pages pool: shared with every publishing workflow.
 concurrency:
-  group: collect
+  group: gh-pages-pool
   cancel-in-progress: false
 
 permissions:
@@ -34,5 +34,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           WATCHED: |
             s8ga/derp-guard
-            s8ga/mumble-server-rpm
-        run: bash scripts/collect.sh pool
+          MIRRORED_RPMS: |
+            https://download.zeroc.com/ice/3.7/el10/x86_64/ libice3.7-c++
+        run: python3 scripts/pool.py collect pool

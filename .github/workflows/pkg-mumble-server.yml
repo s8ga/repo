@@ -1,0 +1,109 @@
+name: pkg-mumble-server
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/mumble-server/**'
+      - '.github/workflows/pkg-mumble-server.yml'
+  workflow_dispatch:
+    inputs:
+      mumble_tag:
+        description: 'Upstream Mumble tag (e.g. v1.5.939)'
+        required: false
+        default: 'v1.5.939'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      release_tag: ${{ steps.version.outputs.release_tag }}
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+
+      - name: Resolve version
+        id: version
+        run: |
+          MUMBLE_TAG="${{ inputs.mumble_tag }}"
+          MUMBLE_TAG="${MUMBLE_TAG:-v1.5.939}"
+          PACKAGE_REVISION="$(git rev-list --count HEAD -- packages/mumble-server)"
+          RPM_VERSION="${MUMBLE_TAG#v}-${PACKAGE_REVISION}"
+          {
+            echo "MUMBLE_TAG=${MUMBLE_TAG}"
+            echo "RPM_VERSION=${RPM_VERSION}"
+            echo "RELEASE_TAG=mumble-server-v${RPM_VERSION}"
+          } >> "$GITHUB_ENV"
+          echo "release_tag=mumble-server-v${RPM_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if release already exists
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install nfpm
+        if: steps.check.outputs.skip != '1'
+        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
+
+      - name: Build mumble-server in AlmaLinux 10 container
+        if: steps.check.outputs.skip != '1'
+        run: |
+          docker run --rm -e MUMBLE_TAG -v "$PWD:/work" -w /work almalinux:10 \
+            bash packages/mumble-server/build.sh
+
+      - name: Package RPM
+        if: steps.check.outputs.skip != '1'
+        run: |
+          mkdir -p dist
+          NFPM_ARCH=amd64 nfpm package -f packages/mumble-server/nfpm.yaml -p rpm -t dist/
+
+      - name: Create GitHub Release
+        if: steps.check.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${RELEASE_TAG}" dist/*.rpm \
+            --title "mumble-server ${RPM_VERSION} (Mumble ${MUMBLE_TAG})" \
+            --notes "Native AlmaLinux 10 (EL10) RPM for Mumble Server ${MUMBLE_TAG} with Ice support."
+
+  publish:
+    needs: build
+    if: needs.build.outputs.skip != '1'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-pool
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install repo tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq dpkg-dev apt-utils createrepo-c
+
+      - name: Checkout gh-pages pool
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth=1 -b gh-pages \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pool
+
+      - name: Publish release RPM to pool
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ needs.build.outputs.release_tag }}" --pattern '*.rpm' --dir dist
+          python3 scripts/pool.py publish pool dist/*.rpm

@@ -1,0 +1,17 @@
+[Unit]
+Description=Mumble Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mumble-server
+Group=mumble-server
+WorkingDirectory=/var/lib/mumble-server
+ExecStart=/usr/local/bin/mumble-server -fg -ini /etc/mumble/mumble-server.ini
+Restart=on-failure
+RestartSec=5
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

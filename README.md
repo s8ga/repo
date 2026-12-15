@@ -4,21 +4,33 @@ Package repository serving infrastructure (APT + DNF/YUM). This repository
 hosts nothing on `main` except the collector; the actual package pools live on
 the `gh-pages` branch and are served at <https://s8ga.github.io/repo/>:
 
-- `deb/` â€” flat APT pool (`dpkg-scanpackages --multiversion` + `apt-ftparchive`)
-- `rpm/` â€” DNF/YUM pool (`createrepo_c`)
+- `deb/` â€?flat APT pool (`dpkg-scanpackages --multiversion` + `apt-ftparchive`)
+- `rpm/` â€?DNF/YUM pool (`createrepo_c`)
 
 ## Automation
 
-- `scripts/collect.sh` + `.github/workflows/collect.yml`: daily (plus manual
-  dispatch), pull `.deb` and `.rpm` assets from watched repositories' GitHub
-  releases (listed in `WATCHED` inside the workflow), store them in `deb/` and
-  `rpm/`, prune all but the newest `KEEP_VERSIONS` (default 3) versions per
-  package, and regenerate the APT and RPM indexes.
-- `scripts/reindex.sh` + `.github/workflows/reindex.yml`: manual; rebuild the
-  indexes over both pools after any manual pool edit.
-- Adding a new package: add `owner/repo` to `WATCHED` â€” the collector handles
-  the rest.
+- `scripts/pool.py` (stdlib-only Python) manages the pool; indexes are still
+  produced by the standard tools (`dpkg-scanpackages`, `apt-ftparchive`,
+  `createrepo_c`):
+  - `collect`: import `.deb`/`.rpm` assets from `WATCHED` repositories'
+    releases and mirror third-party runtime RPMs listed in `MIRRORED_RPMS`
+    (e.g. ZeroC's `libice3.7-c++`).
+  - `publish`: add locally built packages.
+  - `reindex`: regenerate indexes after a manual pool edit.
+  - All three prune to the newest `KEEP_VERSIONS` (default 3) versions per package.
+- `.github/workflows/collect.yml`: daily `collect`.
+- `.github/workflows/reindex.yml`: manual `reindex`.
+- `.github/workflows/pkg-<name>.yml`: builds `packages/<name>/` (triggered by
+  changes under that directory), creates a GitHub Release, then `publish`es.
+- Every workflow that writes `gh-pages` shares the `gh-pages-pool` concurrency group.
 
+## Adding a package
+
+- Custom build: create `packages/<name>/` (nfpm config, build script, service
+  files) and a `pkg-<name>.yml` modeled on `pkg-mumble-server.yml`.
+- Standalone source repo with its own releases: add `owner/repo` to `WATCHED`
+  in `collect.yml`.
+- Third-party runtime dependency not in the distro: add it to `MIRRORED_RPMS`.
 ## Client usage
 
 APT (Debian / Ubuntu):

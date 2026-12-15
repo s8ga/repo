@@ -5,7 +5,7 @@ on:
 
 # Only one writer to the gh-pages pool at a time.
 concurrency:
-  group: collect
+  group: gh-pages-pool
   cancel-in-progress: false
 
 permissions:
@@ -28,4 +28,4 @@ jobs:
             "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pool
 
       - name: Rebuild APT and RPM indexes
-        run: bash scripts/reindex.sh pool
+        run: python3 scripts/pool.py reindex pool

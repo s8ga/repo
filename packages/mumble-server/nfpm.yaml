@@ -1,0 +1,40 @@
+name: mumble-server
+arch: ${NFPM_ARCH}
+platform: linux
+version: ${RPM_VERSION}
+section: net
+priority: optional
+maintainer: s8ga <s8ga@users.noreply.github.com>
+description: |
+  Mumble Server (Murmur) compiled natively for AlmaLinux 10 (EL10) with
+  Ice RPC and Bonjour/Zeroconf enabled.
+homepage: https://github.com/mumble-voip/mumble
+license: BSD-3-Clause
+
+depends:
+  - qt5-qtbase
+  - protobuf
+  - openssl-libs
+  - libcap
+  - avahi-compat-libdns_sd
+  - libice3.7-c++
+
+scripts:
+  postinstall: ./packages/mumble-server/postinstall.sh
+
+contents:
+  - src: ./build/mumble-server
+    dst: /usr/local/bin/mumble-server
+    file_info:
+      mode: 0755
+
+  - src: ./packages/mumble-server/mumble-server.ini.example
+    dst: /etc/mumble/mumble-server.ini
+    type: config|noreplace
+    file_info:
+      mode: 0640
+
+  - src: ./packages/mumble-server/mumble-server.service
+    dst: /usr/lib/systemd/system/mumble-server.service
+    file_info:
+      mode: 0644

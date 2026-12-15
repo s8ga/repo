@@ -1,0 +1,6 @@
+database=/var/lib/mumble-server/mumble-server.sqlite
+port=64738
+bandwidth=558000
+users=100
+bonjour=false
+ice="tcp -h 127.0.0.1 -p 6502"
